@@ -55,6 +55,17 @@ Proposition / devis envoyé 90 % · Bon de commande validé 100 % · Perdu / pas
 git push origin main
 ```
 
+## Empêcher la mise en pause de Supabase (offre gratuite)
+Un projet Supabase gratuit se met en pause après 7 jours sans activité. La tâche GitHub Actions
+`.github/workflows/garder-supabase-actif.yml` appelle la fonction `ping()` de la base **tous les 3 jours**
+(les 1, 4, 7… du mois, vers 6 h 17 à Lomé), même si personne ne se connecte et même PC éteint.
+- Suivi : dépôt GitHub › onglet **Actions** › « Garder Supabase actif ». Une croix rouge = la base n'a pas répondu
+  (ouvrir supabase.com › projet cpa-suivi › *Restore project*). GitHub envoie aussi un e-mail en cas d'échec.
+- Lancer à la main : **Actions › Garder Supabase actif › Run workflow**.
+- Si le dépôt reste 45 jours sans modification, la tâche met à jour `.github/derniere-activite.txt` pour que GitHub
+  ne la désactive pas. Pensez alors à faire `git pull` avant d'envoyer une modification depuis le PC.
+- Avec l'offre payante Supabase Pro, cette tâche devient inutile.
+
 ## Logos
 - Logo CPA : `assets/logo-cpa.png` (fond transparent).
 - Logos partenaires : `assets/partenaires/` (SOLIDWORKS, Dassault Systèmes, ABBK PhysicsWorks), affichés sur l'écran de connexion et en pied de page. Pour en ajouter un, déposez le fichier et ajoutez une balise `<img>` dans `index.html` (deux endroits).
