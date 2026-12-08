@@ -179,6 +179,13 @@ revoke all on public.profiles, public.prospects, public.interactions, public.bon
 grant select, insert, update, delete on public.profiles, public.prospects, public.interactions,
   public.bons_commande, public.produits to authenticated;
 
+-- « Ping » : appelé tous les 3 jours par GitHub Actions pour que le projet gratuit ne se mette pas en pause.
+-- Ne lit ni ne renvoie aucune donnée client.
+create or replace function public.ping() returns text
+language sql stable as $$ select 'ok ' || now()::text $$;
+revoke all on function public.ping() from public;
+grant execute on function public.ping() to anon, authenticated;
+
 -- Temps réel : les écrans se mettent à jour dès qu'un collègue modifie une fiche
 do $$
 declare t text;
