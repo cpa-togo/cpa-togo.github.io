@@ -3,6 +3,7 @@
 Plateforme en ligne pour suivre la prospection de CPA (Consultations & Projets d'Afrique) :
 clients potentiels, échanges, étapes, bons de commande, projection du chiffre d'affaires et prix.
 
+- **Adresse** : <https://cpa-togo.github.io/> (dépôt `cpa-togo/cpa-togo.github.io`, organisation GitHub « cpa-togo »).
 - **Hébergement des pages** : GitHub Pages (gratuit).
 - **Connexion, données et présence en ligne** : Supabase (gratuit pour démarrer).
 - Connexion par **e-mail + code d'accès**. Le bandeau « N en ligne » montre qui est connecté en temps réel.
@@ -40,18 +41,18 @@ Proposition / devis envoyé 90 % · Bon de commande validé 100 % · Perdu / pas
 7. **Project Settings › API** : copiez *Project URL* et la clé *anon public* dans `js/config.js`.
 
 ### 2. GitHub Pages (le site)
-1. Créez un dépôt sur GitHub (par exemple `cpa-suivi-commercial`).
+1. Le dépôt s'appelle `cpa-togo.github.io` dans l'organisation GitHub `cpa-togo` : ce nom particulier publie le site
+   à la racine, <https://cpa-togo.github.io/>.
    GitHub Pages gratuit exige un dépôt **public** : le code est visible, mais **aucune donnée client n'y figure**
    (elles sont dans Supabase, accessibles uniquement après connexion).
-2. Envoyez ce dossier sur le dépôt (voir commandes ci-dessous).
-3. Dépôt › **Settings › Pages** › Source : *Deploy from a branch*, branche `main`, dossier `/ (root)`.
-4. Après une minute, le site est en ligne à `https://<votre-compte>.github.io/cpa-suivi-commercial/`.
-5. Dans Supabase › **Authentication › URL Configuration**, mettez cette adresse dans *Site URL*
+2. Dépôt › **Settings › Pages** › Source : *Deploy from a branch*, branche `main`, dossier `/ (root)`.
+3. Dans Supabase › **Authentication › URL Configuration**, l'adresse du site est dans *Site URL*
    (utile pour l'e-mail « code oublié »).
+4. Pour publier une modification : changez le numéro `?v=N` dans `index.html`, `js/app.js` et `js/data.js`
+   (sinon les navigateurs gardent l'ancienne version une dizaine de minutes), puis :
 
 ```bash
-git remote add origin https://github.com/<votre-compte>/cpa-suivi-commercial.git
-git push -u origin main
+git push origin main
 ```
 
 ## Logos
